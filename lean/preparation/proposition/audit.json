@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantifiers allow a zero space. The universal state statement and the pair witness condition then reflect the absence of any nonzero state.",
+      "clause": "space",
+      "conclusion": "The two classification statements apply uniformly to every such ambient space and measured frame pair satisfying the subsequent assumptions.",
+      "definitions": "The right quaternion action is a module over opposite quaternions. The inner product laws give positivity, definiteness, additivity, right linearity, conjugate symmetry and the induced norm.",
+      "dependencies": "Only Mathlib provides the normed group, opposite quaternion module, completeness and measurable space structures used here.",
+      "hypotheses": "Completeness is in the norm uniformity. Each measure is arbitrary on its own measurable index space.",
+      "nonvacuity": "The two dimensional right quaternionic space with its usual Hermitian inner product and Euclidean norm satisfies this telescope.",
+      "quantifiers": "The outer telescope quantifies the space, its structures, the inner product, and both measured index spaces and frame families.",
+      "scope_and_credit": "Krishna’s Definition One dot Nine supplies the scalar side, conjugate symmetry, induced norm and completeness. The portal target spells out those structures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No finite mass or sigma finiteness premise constrains either measure. The pointwise norm bounds continue to apply to null indices.",
+      "clause": "parseval-frames",
+      "conclusion": "The Parseval identities give unit mass for the squared coefficients of a unit vector. The pointwise bounds imply those squared coefficients are at most one.",
+      "definitions": "The Borel quaternion measurable space gives the codomain for coefficient measurability. Both squared norms are integrated with the nonnegative integral.",
+      "dependencies": "The measure and integral notation use Mathlib. The squared norms on both sides are nonnegative, so the extended integral preserves the Parseval condition.",
+      "hypotheses": "The left and right families use their own measures. The bound by one is imposed individually on every vector of each frame.",
+      "nonvacuity": "Two copies of the standard orthonormal basis with counting measure satisfy measurability, both integral identities and both pointwise bounds.",
+      "quantifiers": "Both coefficient maps are measurable and both Parseval equalities hold for every vector. The two norm bounds quantify over every index.",
+      "scope_and_credit": "Definitions Two dot Seven and Two dot Eight on page ten supply these premises. Their two independent applications correspond to the two source frames.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every coefficient at a null index must still be nonzero. The explicit nonzero state condition ensures that normalization is defined even at a degenerate index space.",
+      "clause": "domain-and-normalization",
+      "conclusion": "The entropy formula and both state criteria use squared norms of the normalized coefficients, with the two functions kept on their respective index spaces.",
+      "definitions": "The two coefficient functions use the frame vector in the first slot. Normalization acts on the right by the real inverse norm.",
+      "dependencies": "The target uses the opposite quaternion scalar action for division by the real norm and the single joint coefficient map for both functions.",
+      "hypotheses": "Right linearity and nonzero norm imply that each pointwise nonvanishing condition persists when the state is normalized.",
+      "nonvacuity": "The vector with both coordinates one in the two dimensional standard example has both frame coefficient functions nonzero at every index.",
+      "quantifiers": "Each state under the universal claim is nonzero and has nonzero coefficients at every index on both sides. The same requirements constrain the existential state.",
+      "scope_and_credit": "Page five gives the convention for right division. Page ten gives both the pointwise entropy domain and the normalization in the entropy formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Admissibility implies both masses are at least one. The finite branch therefore has a nonnegative logarithm, and the infinite branch has no zero times infinity ambiguity.",
+      "clause": "entropy-upper-bound",
+      "conclusion": "For two finite total masses the predicate equates the sum of the entropies to the natural logarithm of the product. An infinite mass makes the upper endpoint infinite under the manuscript convention.",
+      "definitions": "The entropy sum integrates the negative product of each squared coefficient and its natural logarithm against the corresponding measure.",
+      "dependencies": "The finite branch uses conversion to real masses only within its finiteness guards. The extended nonnegative entropy sum retains infinite values.",
+      "hypotheses": "Parseval and the frame norm bounds make the normalized squared coefficients at most one. Thus the real entropy integrands are nonnegative.",
+      "nonvacuity": "Both entropies in the two dimensional standard example equal the logarithm of two. Their sum equals the logarithm of the product of total masses.",
+      "quantifiers": "The upper equality predicate is evaluated at every admissible state and is used in the existential statement for the same fixed frame pair.",
+      "scope_and_credit": "The upper link of Equation Eleven is the source endpoint. The extended logarithm convention is explicit in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A finite total mass equal to one gives density one almost everywhere and zero entropy. Almost everywhere constant density is compatible with the separate pointwise domain condition.",
+      "clause": "finite-state-criterion",
+      "conclusion": "The state biconditional requires upper equality precisely when both densities equal the indicated constants almost everywhere, in both directions.",
+      "definitions": "The two densities are squared quaternion norms. Each constant is the inverse of its own positive finite total mass.",
+      "dependencies": "The manuscript criterion corresponds to the two almost everywhere quantifiers under the separate measures and the real inverses inside the finite branch.",
+      "hypotheses": "The finite mass guards occur on the criterion and the upper equality predicate. The entropy domain and frame bounds are inherited from the outer hypotheses.",
+      "nonvacuity": "The normalized vector with equal nonzero coordinates for two identical standard bases has both densities equal to one half and attains the upper endpoint.",
+      "quantifiers": "For every admissible state of any frame pair with both masses finite, the state equivalence imposes one almost everywhere condition under each measure.",
+      "scope_and_credit": "Krishna’s Jensen argument gives the source upper bound. The constant density test is the frozen formulation of its finite mass equality case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sublevel set uses an inclusive inequality, so density exactly equal to a threshold contributes at that threshold. The sum can have infinite value.",
+      "clause": "tail-mass-definition",
+      "conclusion": "The Lean tail expressions reproduce the first and second frame instances of the manuscript sum, with the correct measure attached to each density.",
+      "definitions": "Each term is the integral of the density restricted to its sublevel set. The natural number index plus one in Lean starts at the threshold one half.",
+      "dependencies": "The formal sum is Mathlib’s countable sum in the extended nonnegative reals. Each integrand converts a nonnegative real density to that type.",
+      "hypotheses": "The coefficient functions arise from measurable quaternionic coefficients and are squared norms. Their sublevel sets are measurable.",
+      "nonvacuity": "The constant density one half contributes its full mass at the first threshold. It contributes zero at smaller thresholds.",
+      "quantifiers": "The manuscript defines the tail expression for a coefficient density on either measured space and sums over every positive integer threshold index.",
+      "scope_and_credit": "The small coefficient tail sum is a criterion formulated for this frozen upper equality target and credited to the present formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exactly one infinite measure and two infinite measures are included. An infinite total mass by itself does not imply an infinite entropy.",
+      "clause": "infinite-state-criterion",
+      "conclusion": "Equality of the entropy sum with infinity holds exactly when either of the two tail sums is infinite. The logical disjunction permits both to diverge.",
+      "definitions": "An infinite upper endpoint is represented by the top extended nonnegative value. A divergent tail is represented by that same value for its own sum.",
+      "dependencies": "The comparison between entropy and the dyadic sum uses that the total integral of each normalized density is one, giving a bounded discrepancy after rescaling by the logarithm of two.",
+      "hypotheses": "The guard is the disjunction of the two infinite mass conditions. The underlying densities remain normalized and positive at every index.",
+      "nonvacuity": "On the quaternionic line with counting measure, split each geometrically decreasing block mass equally among a doubly exponentially growing number of indices to realize divergence. Geometrically decreasing masses on individual indices realize finite entropy.",
+      "quantifiers": "For each admissible state in a pair with one or two infinite total masses, the same biconditional governs upper equality.",
+      "scope_and_credit": "The paper imposes no finite mass assumption. The explicit extended upper endpoint and the tail divergence test are the stated interpretation for the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Parseval forces a common preimage with first integral one to have norm one, and the second integral is then one as well. Zero vectors and pairs outside the joint range cannot witness the criterion.",
+      "clause": "pair-range-criterion",
+      "conclusion": "Necessity uses the normalized state to obtain the joint range member. Sufficiency uses a common preimage and the applicable state criterion to obtain an upper equality state.",
+      "definitions": "The joint map sends the same vector to the two coefficient functions. Its range therefore imposes compatibility of the two functions.",
+      "dependencies": "The same pointwise predicate and coefficient criterion are used in the state and pair clauses. The first Parseval identity supplies the normalization of the common preimage.",
+      "hypotheses": "On the coefficient side both families have nonzero entries at every index. The first integral of squared coefficients is required to be one.",
+      "nonvacuity": "In the rank two standard basis example, the normalized equal coordinate state produces a joint range member meeting all three requirements and attaining the upper endpoint.",
+      "quantifiers": "For every frame pair in the outer quantifiers, existence of a single admissible upper equality state is equivalent to existence of one joint range member.",
+      "scope_and_credit": "Question Two dot Twelve asks for frame pairs. The joint range test gives that classification for the upper link, with the per state test making the witness criterion explicit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3b16f473fbb53b548c8b17f9c05706f0569519a8b2564e6dcd98b66bfa60e100",
+  "repository": "lean4human/L4H-20261212-004245-BD99-QuaternionicDeutschUpperEquality",
+  "reviewer_operation": "site-review-AWTUVNWFS59Ntar-Bnu-X39rG9_uBB9IoRjrGKeLTxw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The scope accounts for the request for frame pairs in Krishna’s Question Two dot Twelve by taking the upper equality in Equation Eleven and making the state witness explicit. The clauses cover the ambient space, both frame hypotheses, the shared entropy domain, right normalization, both mass branches and the joint range test for existence. The finite uniformity and infinite dyadic tests are obligations of the frozen target. The other equality links have separate scope in the paper and in the related fixed Lean result.",
+  "source_digest": "e91ad162b0040b986c7fe9727b465fb44fb69ec9ce7c8911990c4339a72d9815",
+  "target_id": "proposition"
+}
