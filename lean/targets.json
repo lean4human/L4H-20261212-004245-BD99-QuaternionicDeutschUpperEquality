@@ -24,6 +24,30 @@
           "value": "给出逐状态的精确系数判据和逐标架对的联合系数值域判据，覆盖总质量无限的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The two finite masses of an admissible state are positive and at least one each. Exactly one infinite mass and two infinite masses are both covered, and the dyadic threshold includes its endpoints.",
+        "correspondence": {
+          "conclusion": "For each admissible state the upper equality and the applicable coefficient test imply one another. For each frame pair the existence of such a state and the existence of a suitable joint range element imply one another.",
+          "correspondence": "The upper predicate uses the product of the two total masses in the finite branch and an infinite entropy sum in the infinite branch. The two criterion branches and the range witness match the frozen manuscript.",
+          "definitions": "Definition One dot Nine and the right division convention supply the complete right quaternionic space and normalization. Definitions Two dot Seven and Two dot Eight and the following paragraph supply frames and entropies.",
+          "hypotheses": "The target quantifies over arbitrary measure spaces and complete right quaternionic Hilbert spaces, with both coefficient maps measurable and Parseval for every vector and both norm bounds pointwise.",
+          "reviewer": "site-review-AWTUVNWFS59Ntar-Bnu-X39rG9_uBB9IoRjrGKeLTxw",
+          "scope": "The subquestion concerns equality at the upper bound of the chain. Krishna poses the encompassing equality question and proves the inequality. The frozen manuscript supplies the explicit tests and the convention at infinite mass.",
+          "source_statement": "Question Two dot Twelve on page twelve asks which frame pairs attain equality in Equation Eleven on page eleven. This target takes the upper link and classifies its states and frame pairs."
+        },
+        "dependencies": "The definitions use Mathlib for quaternions, norms, measure, extended nonnegative integration, countable sums and natural logarithms. The two equivalences are proof obligations of the target.",
+        "domains": "Both frames are indexed by measured spaces with no sigma finiteness restriction. The state is nonzero and belongs to both pointwise entropy domains, including null indices.",
+        "evidence": {
+          "audit_sha256": "a8de9b34a74f70db13157464b68eb718989bd8e09da1b6fcfa4ace5682f7bdc7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3b16f473fbb53b548c8b17f9c05706f0569519a8b2564e6dcd98b66bfa60e100"
+        },
+        "nonvacuity": "Two identical standard bases in the two dimensional right quaternionic Hilbert space and a state with equal nonzero coordinates attain the upper endpoint. That pair has no admissible lower equality state.",
+        "preparer": "site-publication-ab3b3a70c484622cbd68f9f8d763f05b9d8041c0",
+        "reviewer": "site-review-AWTUVNWFS59Ntar-Bnu-X39rG9_uBB9IoRjrGKeLTxw",
+        "source_sha256": "e91ad162b0040b986c7fe9727b465fb44fb69ec9ce7c8911990c4339a72d9815",
+        "target_digest": "1e87564636ea28cb5e05c6573574e4e11296c4bd1abbbbd23892b1ebb7567d68"
+      },
       "source": {
         "authors": [
           "K. Mahesh Krishna"
@@ -34,7 +58,7 @@
         "revision": "ab3b3a70c484622cbd68f9f8d763f05b9d8041c0",
         "sha256": "e91ad162b0040b986c7fe9727b465fb44fb69ec9ce7c8911990c4339a72d9815"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1e87564636ea28cb5e05c6573574e4e11296c4bd1abbbbd23892b1ebb7567d68"
     }
   }
