@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-004245-BD99-QuaternionicDeutschUpperEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Classify every state in the common entropy domain that attains the upper bound in Krishna’s quaternionic Deutsch inequality.\n\\[\nS_\\tau(x)+S_\\omega(x)=\\log\\!\\bigl(\\mu(\\Omega)\\nu(\\Delta)\\bigr).\n\\]\nDetermine which frame pairs admit at least one such state.\n\nThe coefficient criteria to verify are as follows. Write $M=\\mu(\\Omega)$ and $N=\\nu(\\Delta)$. For an admissible state, let $p$ and $q$ be its two normalized squared coefficient functions as defined below. For any such density $r$ on a measure space $(X,\\lambda)$, define\n\\[\nT_\\lambda(r)=\\sum_{n=1}^{\\infty}\\int_{\\{t\\in X:\\,r(t)\\le 2^{-n}\\}}r(t)\\,\\mathrm{d}\\lambda(t).\n\\]\n\n- With both masses finite, upper equality holds exactly when $p=1/M$ $\\mu$-almost everywhere and $q=1/N$ $\\nu$-almost everywhere.\n- With at least one mass infinite, upper equality holds exactly when $T_\\mu(p)=+\\infty$ or $T_\\nu(q)=+\\infty$.\n\nFor the frame-pair classification, write $\\mathcal R$ for the range of the joint coefficient map on $Q$ shown below.\n\\[\nx\\longmapsto\\bigl((\\langle\\tau_\\alpha,x\\rangle)_{\\alpha\\in\\Omega},(\\langle\\omega_\\beta,x\\rangle)_{\\beta\\in\\Delta}\\bigr).\n\\]\nAn upper-equality state exists exactly when $\\mathcal R$ contains a pair $(a,b)$ with every entry nonzero, $\\int_\\Omega |a_\\alpha|^2\\,\\mathrm{d}\\mu(\\alpha)=1$, and the applicable coefficient criterion above for $p=|a|^2$ and $q=|b|^2$.",
+          "title": "Upper Equality in the Quaternionic Deutsch Entropic Uncertainty Principle",
+          "value": "The classification gives an exact coefficient test for each state and a joint coefficient range criterion for each frame pair, including the case of infinite total mass."
+        },
+        "zh": {
+          "statement": "刻画在共同熵定义域内达到 Krishna 的四元数 Deutsch 不等式上界的所有状态。\n\\[\nS_\\tau(x)+S_\\omega(x)=\\log\\!\\bigl(\\mu(\\Omega)\\nu(\\Delta)\\bigr).\n\\]\n判定哪些标架对至少有一个这样的取等状态。\n\n证明下列系数判据的充要性。记 $M=\\mu(\\Omega)$、$N=\\nu(\\Delta)$，用 $p,q$ 表示下文定义的两个归一化系数平方函数。对测度空间 $(X,\\lambda)$ 上的此类密度 $r$，定义\n\\[\nT_\\lambda(r)=\\sum_{n=1}^{\\infty}\\int_{\\{t\\in X:\\,r(t)\\le 2^{-n}\\}}r(t)\\,\\mathrm{d}\\lambda(t).\n\\]\n\n- 两个总质量均有限时，上界取等当且仅当 $p=1/M$ 对 $\\mu$ 几乎处处成立，且 $q=1/N$ 对 $\\nu$ 几乎处处成立。\n- 至少一个总质量无限时，上界取等当且仅当 $T_\\mu(p)=+\\infty$ 或 $T_\\nu(q)=+\\infty$。\n\n为刻画这些标架对，记 $\\mathcal R$ 为下列联合系数映射在 $Q$ 上的值域。\n\\[\nx\\longmapsto\\bigl((\\langle\\tau_\\alpha,x\\rangle)_{\\alpha\\in\\Omega},(\\langle\\omega_\\beta,x\\rangle)_{\\beta\\in\\Delta}\\bigr).\n\\]\n该标架对存在上界取等状态，当且仅当 $\\mathcal R$ 包含一对系数函数 $(a,b)$，两侧每个系数均非零，$\\int_\\Omega |a_\\alpha|^2\\,\\mathrm{d}\\mu(\\alpha)=1$，并且 $p=|a|^2$、$q=|b|^2$ 满足上述与总质量对应的判据。",
+          "title": "四元数 Deutsch 熵不确定性原理的上界取等",
+          "value": "给出逐状态的精确系数判据和逐标架对的联合系数值域判据，覆盖总质量无限的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "K. Mahesh Krishna"
+        ],
+        "locator": "Section Two, Question Two dot Twelve on page twelve, upper bound in Equation Eleven on page eleven. Definitions Two dot Seven and Two dot Eight and the entropy domain appear on page ten.",
+        "path": "README.md",
+        "prior_credit": "K. Mahesh Krishna posed the equality question for the chain and proved the upper bound by Jensen’s inequality. The explicit coefficient tests specify the upper-link subquestion for verification.",
+        "revision": "ab3b3a70c484622cbd68f9f8d763f05b9d8041c0",
+        "sha256": "e91ad162b0040b986c7fe9727b465fb44fb69ec9ce7c8911990c4339a72d9815"
+      },
+      "state": "preparing",
+      "target_digest": "1e87564636ea28cb5e05c6573574e4e11296c4bd1abbbbd23892b1ebb7567d68"
+    }
+  }
 }
