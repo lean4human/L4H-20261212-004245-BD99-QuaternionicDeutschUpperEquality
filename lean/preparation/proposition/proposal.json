@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $Q$ be a complete right quaternionic Hilbert space with inner product right-linear in the second argument. Let $(\\Omega,\\mu)$ and $(\\Delta,\\nu)$ be arbitrary measure spaces. For every $y\\in Q$, require $\\alpha\\mapsto\\langle\\tau_\\alpha,y\\rangle$ and $\\beta\\mapsto\\langle\\omega_\\beta,y\\rangle$ to be measurable and require",
+      "id": "space",
+      "lean_fragment": "  ∀ (Q : Type u) (_ : NormedAddCommGroup Q) (_ : Module ℍᵐᵒᵖ Q)\n    (_ : CompleteSpace Q) (inner : Q → Q → ℍ)\n    (Ω : Type v) (Δ : Type w) (_ : MeasurableSpace Ω) (_ : MeasurableSpace Δ)\n    (μ : Measure Ω) (ν : Measure Δ) (τ : Ω → Q) (ω : Δ → Q),\n    (∀ x : Q, inner x x = ((inner x x).re : ℍ)) →\n    (∀ x : Q, 0 ≤ (inner x x).re) →\n    (∀ x : Q, inner x x = 0 → x = 0) →\n    (∀ x y z : Q, inner (x + y) z = inner x z + inner y z) →\n    (∀ (x y : Q) (q : ℍ), inner x ((MulOpposite.op q) • y) = inner x y * q) →\n    (∀ x y : Q, inner x y = star (inner y x)) →\n    (∀ x : Q, ‖x‖ = Real.sqrt (inner x x).re) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $Q$ be a complete right quaternionic Hilbert space with inner product right-linear in the second argument. Let $(\\Omega,\\mu)$ and $(\\Delta,\\nu)$ be arbitrary measure spaces. For every $y\\in Q$, require $\\alpha\\mapsto\\langle\\tau_\\alpha,y\\rangle$ and $\\beta\\mapsto\\langle\\omega_\\beta,y\\rangle$ to be measurable and require\n\\[\n\\int_\\Omega |\\langle\\tau_\\alpha,y\\rangle|^2\\,\\mathrm{d}\\mu(\\alpha)\n=\\|y\\|^2=\n\\int_\\Delta |\\langle\\omega_\\beta,y\\rangle|^2\\,\\mathrm{d}\\nu(\\beta).\n\\]\nAssume $\\|\\tau_\\alpha\\|\\le 1$ for every $\\alpha\\in\\Omega$ and $\\|\\omega_\\beta\\|\\le 1$ for every $\\beta\\in\\Delta$.",
+      "id": "parseval-frames",
+      "lean_fragment": "    letI : MeasurableSpace ℍ := borel ℍ\n    (∀ x : Q, Measurable (fun α : Ω => inner (τ α) x)) →\n    (∀ x : Q, (∫⁻ α : Ω, ENNReal.ofReal (‖inner (τ α) x‖ ^ 2) ∂μ) =\n      ENNReal.ofReal (‖x‖ ^ 2)) →\n    (∀ x : Q, Measurable (fun β : Δ => inner (ω β) x)) →\n    (∀ x : Q, (∫⁻ β : Δ, ENNReal.ofReal (‖inner (ω β) x‖ ^ 2) ∂ν) =\n      ENNReal.ofReal (‖x‖ ^ 2)) →\n    (∀ α : Ω, ‖τ α‖ ≤ 1) →\n    (∀ β : Δ, ‖ω β‖ ≤ 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A state is admissible if $x\\ne 0$, $\\langle\\tau_\\alpha,x\\rangle\\ne 0$ for every $\\alpha\\in\\Omega$, and $\\langle\\omega_\\beta,x\\rangle\\ne 0$ for every $\\beta\\in\\Delta$. These pointwise conditions include indices in null sets. Put $u=x/\\|x\\|$ using right multiplication by the inverse real norm, $p(\\alpha)=|\\langle\\tau_\\alpha,u\\rangle|^2$, and $q(\\beta)=|\\langle\\omega_\\beta,u\\rangle|^2$. The entropies use natural logarithms:\n\\[\nS_\\tau(x)=\\int_\\Omega -p(\\alpha)\\log p(\\alpha)\\,\\mathrm{d}\\mu(\\alpha),\n\\qquad\nS_\\omega(x)=\\int_\\Delta -q(\\beta)\\log q(\\beta)\\,\\mathrm{d}\\nu(\\beta).\n\\]\nUse extended nonnegative integral values and $\\log(+\\infty)=+\\infty$ for the upper bound. Parseval and the pointwise norm bounds imply $M,N\\ge 1$ whenever an admissible state exists.",
+      "id": "domain-and-normalization",
+      "lean_fragment": "    let SignalPair := (Ω → ℍ) × (Δ → ℍ)\n    let coefficients : Q → SignalPair := fun x =>\n      (fun α => inner (τ α) x, fun β => inner (ω β) x)\n    let hasNonzeroCoefficients : SignalPair → Prop := fun z =>\n      (∀ α : Ω, z.1 α ≠ 0) ∧ (∀ β : Δ, z.2 β ≠ 0)\n    let normalize : Q → Q := fun x => (MulOpposite.op ((‖x‖⁻¹ : ℝ) : ℍ)) • x\n    let massτ := μ Set.univ\n    let massω := ν Set.univ\n    let entropySum : SignalPair → ℝ≥0∞ := fun z =>\n      (∫⁻ α : Ω, ENNReal.ofReal (-(‖z.1 α‖ ^ 2) * Real.log (‖z.1 α‖ ^ 2)) ∂μ) +\n      (∫⁻ β : Δ, ENNReal.ofReal (-(‖z.2 β‖ ^ 2) * Real.log (‖z.2 β‖ ^ 2)) ∂ν)\n    let upperEquality : SignalPair → Prop := fun z =>\n      (massτ ≠ ⊤ ∧ massω ≠ ⊤ ∧\n        entropySum z = ENNReal.ofReal (Real.log (massτ.toReal * massω.toReal))) ∨\n      ((massτ = ⊤ ∨ massω = ⊤) ∧ entropySum z = ⊤)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Classify every state in the common entropy domain that attains the upper bound in Krishna’s quaternionic Deutsch inequality.\n\\[\nS_\\tau(x)+S_\\omega(x)=\\log\\!\\bigl(\\mu(\\Omega)\\nu(\\Delta)\\bigr).\n\\]",
+      "id": "entropy-upper-bound",
+      "lean_fragment": "    let normalize : Q → Q := fun x => (MulOpposite.op ((‖x‖⁻¹ : ℝ) : ℍ)) • x\n    let massτ := μ Set.univ\n    let massω := ν Set.univ\n    let entropySum : SignalPair → ℝ≥0∞ := fun z =>\n      (∫⁻ α : Ω, ENNReal.ofReal (-(‖z.1 α‖ ^ 2) * Real.log (‖z.1 α‖ ^ 2)) ∂μ) +\n      (∫⁻ β : Δ, ENNReal.ofReal (-(‖z.2 β‖ ^ 2) * Real.log (‖z.2 β‖ ^ 2)) ∂ν)\n    let upperEquality : SignalPair → Prop := fun z =>\n      (massτ ≠ ⊤ ∧ massω ≠ ⊤ ∧\n        entropySum z = ENNReal.ofReal (Real.log (massτ.toReal * massω.toReal))) ∨\n      ((massτ = ⊤ ∨ massω = ⊤) ∧ entropySum z = ⊤)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- With both masses finite, upper equality holds exactly when $p=1/M$ $\\mu$-almost everywhere and $q=1/N$ $\\nu$-almost everywhere.",
+      "id": "finite-state-criterion",
+      "lean_fragment": "    let coefficientCriterion : SignalPair → Prop := fun z =>\n      let p : Ω → ℝ := fun α => ‖z.1 α‖ ^ 2\n      let q : Δ → ℝ := fun β => ‖z.2 β‖ ^ 2\n      (massτ ≠ ⊤ ∧ massω ≠ ⊤ ∧\n        (∀ᵐ α ∂μ, p α = massτ.toReal⁻¹) ∧ (∀ᵐ β ∂ν, q β = massω.toReal⁻¹)) ∨\n      ((massτ = ⊤ ∨ massω = ⊤) ∧ (tailMassτ p = ⊤ ∨ tailMassω q = ⊤))\n    (∀ x : Q, x ≠ 0 → hasNonzeroCoefficients (coefficients x) →\n      (upperEquality (coefficients (normalize x)) ↔\n        coefficientCriterion (coefficients (normalize x)))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient criteria to verify are as follows. Write $M=\\mu(\\Omega)$ and $N=\\nu(\\Delta)$. For an admissible state, let $p$ and $q$ be its two normalized squared coefficient functions as defined below. For any such density $r$ on a measure space $(X,\\lambda)$, define\n\\[\nT_\\lambda(r)=\\sum_{n=1}^{\\infty}\\int_{\\{t\\in X:\\,r(t)\\le 2^{-n}\\}}r(t)\\,\\mathrm{d}\\lambda(t).\n\\]",
+      "id": "tail-mass-definition",
+      "lean_fragment": "    let tailMassτ : (Ω → ℝ) → ℝ≥0∞ := fun p =>\n      tsum (fun n : ℕ =>\n        lintegral (μ.restrict {α : Ω | p α ≤ (1 / 2 : ℝ) ^ (n + 1)})\n          (fun α => ENNReal.ofReal (p α)))\n    let tailMassω : (Δ → ℝ) → ℝ≥0∞ := fun q =>\n      tsum (fun n : ℕ =>\n        lintegral (ν.restrict {β : Δ | q β ≤ (1 / 2 : ℝ) ^ (n + 1)})\n          (fun β => ENNReal.ofReal (q β)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- With at least one mass infinite, upper equality holds exactly when $T_\\mu(p)=+\\infty$ or $T_\\nu(q)=+\\infty$.",
+      "id": "infinite-state-criterion",
+      "lean_fragment": "    let upperEquality : SignalPair → Prop := fun z =>\n      (massτ ≠ ⊤ ∧ massω ≠ ⊤ ∧\n        entropySum z = ENNReal.ofReal (Real.log (massτ.toReal * massω.toReal))) ∨\n      ((massτ = ⊤ ∨ massω = ⊤) ∧ entropySum z = ⊤)\n    let tailMassτ : (Ω → ℝ) → ℝ≥0∞ := fun p =>\n      tsum (fun n : ℕ =>\n        lintegral (μ.restrict {α : Ω | p α ≤ (1 / 2 : ℝ) ^ (n + 1)})\n          (fun α => ENNReal.ofReal (p α)))\n    let tailMassω : (Δ → ℝ) → ℝ≥0∞ := fun q =>\n      tsum (fun n : ℕ =>\n        lintegral (ν.restrict {β : Δ | q β ≤ (1 / 2 : ℝ) ^ (n + 1)})\n          (fun β => ENNReal.ofReal (q β)))\n    let coefficientCriterion : SignalPair → Prop := fun z =>\n      let p : Ω → ℝ := fun α => ‖z.1 α‖ ^ 2\n      let q : Δ → ℝ := fun β => ‖z.2 β‖ ^ 2\n      (massτ ≠ ⊤ ∧ massω ≠ ⊤ ∧\n        (∀ᵐ α ∂μ, p α = massτ.toReal⁻¹) ∧ (∀ᵐ β ∂ν, q β = massω.toReal⁻¹)) ∨\n      ((massτ = ⊤ ∨ massω = ⊤) ∧ (tailMassτ p = ⊤ ∨ tailMassω q = ⊤))\n    (∀ x : Q, x ≠ 0 → hasNonzeroCoefficients (coefficients x) →\n      (upperEquality (coefficients (normalize x)) ↔\n        coefficientCriterion (coefficients (normalize x)))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the frame-pair classification, write $\\mathcal R$ for the range of the joint coefficient map on $Q$ shown below.\n\\[\nx\\longmapsto\\bigl((\\langle\\tau_\\alpha,x\\rangle)_{\\alpha\\in\\Omega},(\\langle\\omega_\\beta,x\\rangle)_{\\beta\\in\\Delta}\\bigr).\n\\]\nAn upper-equality state exists exactly when $\\mathcal R$ contains a pair $(a,b)$ with every entry nonzero, $\\int_\\Omega |a_\\alpha|^2\\,\\mathrm{d}\\mu(\\alpha)=1$, and the applicable coefficient criterion above for $p=|a|^2$ and $q=|b|^2$.",
+      "id": "pair-range-criterion",
+      "lean_fragment": "    (∀ x : Q, x ≠ 0 → hasNonzeroCoefficients (coefficients x) →\n      (upperEquality (coefficients (normalize x)) ↔\n        coefficientCriterion (coefficients (normalize x)))) ∧\n    ((∃ x : Q, x ≠ 0 ∧ hasNonzeroCoefficients (coefficients x) ∧\n        upperEquality (coefficients (normalize x))) ↔\n      ∃ z ∈ Set.range coefficients,\n        (∫⁻ α : Ω, ENNReal.ofReal (‖z.1 α‖ ^ 2) ∂μ) = 1 ∧\n        hasNonzeroCoefficients z ∧ coefficientCriterion z)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ab3b3a70c484622cbd68f9f8d763f05b9d8041c0",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target asks for an exact test on each state and on each frame pair. For finite total masses the normalized squared coefficients must be constant almost everywhere. In the infinite mass case at least one sum of masses carried by the small coefficients must diverge.",
+      "credit": "K. Mahesh Krishna posed the equality question and derived the upper bound by Jensen’s inequality. The present formalization specifies the upper bound case through finite mass, infinite mass and joint coefficient range criteria.",
+      "motivation": "Krishna asks which pairs of continuous Parseval frames attain equality in the quaternionic Deutsch inequality. The upper bound of that inequality gives a separate question about maximal total entropy and about whether each pair admits a maximizing state.",
+      "statement": "Classify every state in the common entropy domain that attains the upper bound in Krishna’s quaternionic Deutsch inequality.\n\\[\nS_\\tau(x)+S_\\omega(x)=\\log\\!\\bigl(\\mu(\\Omega)\\nu(\\Delta)\\bigr).\n\\]\nDetermine which frame pairs admit at least one such state.\n\nThe coefficient criteria to verify are as follows. Write $M=\\mu(\\Omega)$ and $N=\\nu(\\Delta)$. For an admissible state, let $p$ and $q$ be its two normalized squared coefficient functions as defined below. For any such density $r$ on a measure space $(X,\\lambda)$, define\n\\[\nT_\\lambda(r)=\\sum_{n=1}^{\\infty}\\int_{\\{t\\in X:\\,r(t)\\le 2^{-n}\\}}r(t)\\,\\mathrm{d}\\lambda(t).\n\\]\n\n- With both masses finite, upper equality holds exactly when $p=1/M$ $\\mu$-almost everywhere and $q=1/N$ $\\nu$-almost everywhere.\n- With at least one mass infinite, upper equality holds exactly when $T_\\mu(p)=+\\infty$ or $T_\\nu(q)=+\\infty$.\n\nFor the frame-pair classification, write $\\mathcal R$ for the range of the joint coefficient map on $Q$ shown below.\n\\[\nx\\longmapsto\\bigl((\\langle\\tau_\\alpha,x\\rangle)_{\\alpha\\in\\Omega},(\\langle\\omega_\\beta,x\\rangle)_{\\beta\\in\\Delta}\\bigr).\n\\]\nAn upper-equality state exists exactly when $\\mathcal R$ contains a pair $(a,b)$ with every entry nonzero, $\\int_\\Omega |a_\\alpha|^2\\,\\mathrm{d}\\mu(\\alpha)=1$, and the applicable coefficient criterion above for $p=|a|^2$ and $q=|b|^2$.",
+      "title": "Upper Equality in the Quaternionic Deutsch Entropic Uncertainty Principle"
+    },
+    "zh": {
+      "contribution": "冻结目标要求给出逐状态和逐标架对的充要判据。两侧总质量均有限时，归一化系数的模平方须各自几乎处处为常数。至少一侧总质量无限时，须有一侧的小系数质量级数发散。",
+      "credit": "卡·马赫什·克里希纳提出原论文的取等问题，并用延森不等式推出上界。本次形式化将上界取等子问表述为有限质量、无限质量和联合系数值域的判据。",
+      "motivation": "克里希纳询问哪些连续帕塞瓦尔标架对能使四元数德意志不等式取等。取等问题的上界部分要求判定哪些状态使总熵达到上界，以及每对标架是否存在这样的状态。",
+      "statement": "刻画在共同熵定义域内达到 Krishna 的四元数 Deutsch 不等式上界的所有状态。\n\\[\nS_\\tau(x)+S_\\omega(x)=\\log\\!\\bigl(\\mu(\\Omega)\\nu(\\Delta)\\bigr).\n\\]\n判定哪些标架对至少有一个这样的取等状态。\n\n证明下列系数判据的充要性。记 $M=\\mu(\\Omega)$、$N=\\nu(\\Delta)$，用 $p,q$ 表示下文定义的两个归一化系数平方函数。对测度空间 $(X,\\lambda)$ 上的此类密度 $r$，定义\n\\[\nT_\\lambda(r)=\\sum_{n=1}^{\\infty}\\int_{\\{t\\in X:\\,r(t)\\le 2^{-n}\\}}r(t)\\,\\mathrm{d}\\lambda(t).\n\\]\n\n- 两个总质量均有限时，上界取等当且仅当 $p=1/M$ 对 $\\mu$ 几乎处处成立，且 $q=1/N$ 对 $\\nu$ 几乎处处成立。\n- 至少一个总质量无限时，上界取等当且仅当 $T_\\mu(p)=+\\infty$ 或 $T_\\nu(q)=+\\infty$。\n\n为刻画这些标架对，记 $\\mathcal R$ 为下列联合系数映射在 $Q$ 上的值域。\n\\[\nx\\longmapsto\\bigl((\\langle\\tau_\\alpha,x\\rangle)_{\\alpha\\in\\Omega},(\\langle\\omega_\\beta,x\\rangle)_{\\beta\\in\\Delta}\\bigr).\n\\]\n该标架对存在上界取等状态，当且仅当 $\\mathcal R$ 包含一对系数函数 $(a,b)$，两侧每个系数均非零，$\\int_\\Omega |a_\\alpha|^2\\,\\mathrm{d}\\mu(\\alpha)=1$，并且 $p=|a|^2$、$q=|b|^2$ 满足上述与总质量对应的判据。",
+      "title": "四元数 Deutsch 熵不确定性原理的上界取等"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-004245-BD99-QuaternionicDeutschUpperEquality",
+  "review_scope": {
+    "boundary_cases": "The two finite masses of an admissible state are positive and at least one each. Exactly one infinite mass and two infinite masses are both covered, and the dyadic threshold includes its endpoints.",
+    "correspondence": {
+      "conclusion": "For each admissible state the upper equality and the applicable coefficient test imply one another. For each frame pair the existence of such a state and the existence of a suitable joint range element imply one another.",
+      "correspondence": "The upper predicate uses the product of the two total masses in the finite branch and an infinite entropy sum in the infinite branch. The two criterion branches and the range witness match the frozen manuscript.",
+      "definitions": "Definition One dot Nine and the right division convention supply the complete right quaternionic space and normalization. Definitions Two dot Seven and Two dot Eight and the following paragraph supply frames and entropies.",
+      "hypotheses": "The target quantifies over arbitrary measure spaces and complete right quaternionic Hilbert spaces, with both coefficient maps measurable and Parseval for every vector and both norm bounds pointwise.",
+      "reviewer": "site-review-AWTUVNWFS59Ntar-Bnu-X39rG9_uBB9IoRjrGKeLTxw",
+      "scope": "The subquestion concerns equality at the upper bound of the chain. Krishna poses the encompassing equality question and proves the inequality. The frozen manuscript supplies the explicit tests and the convention at infinite mass.",
+      "source_statement": "Question Two dot Twelve on page twelve asks which frame pairs attain equality in Equation Eleven on page eleven. This target takes the upper link and classifies its states and frame pairs."
+    },
+    "dependencies": "The definitions use Mathlib for quaternions, norms, measure, extended nonnegative integration, countable sums and natural logarithms. The two equivalences are proof obligations of the target.",
+    "domains": "Both frames are indexed by measured spaces with no sigma finiteness restriction. The state is nonzero and belongs to both pointwise entropy domains, including null indices.",
+    "nonvacuity": "Two identical standard bases in the two dimensional right quaternionic Hilbert space and a state with equal nonzero coordinates attain the upper endpoint. That pair has no admissible lower equality state.",
+    "preparer": "site-publication-ab3b3a70c484622cbd68f9f8d763f05b9d8041c0",
+    "reviewer": "site-review-AWTUVNWFS59Ntar-Bnu-X39rG9_uBB9IoRjrGKeLTxw",
+    "source_sha256": "e91ad162b0040b986c7fe9727b465fb44fb69ec9ce7c8911990c4339a72d9815",
+    "target_digest": "1e87564636ea28cb5e05c6573574e4e11296c4bd1abbbbd23892b1ebb7567d68"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "K. Mahesh Krishna"
+    ],
+    "locator": "Section Two, Question Two dot Twelve on page twelve, upper bound in Equation Eleven on page eleven. Definitions Two dot Seven and Two dot Eight and the entropy domain appear on page ten.",
+    "path": "README.md",
+    "prior_credit": "K. Mahesh Krishna posed the equality question for the chain and proved the upper bound by Jensen’s inequality. The explicit coefficient tests specify the upper-link subquestion for verification.",
+    "revision": "ab3b3a70c484622cbd68f9f8d763f05b9d8041c0",
+    "sha256": "e91ad162b0040b986c7fe9727b465fb44fb69ec9ce7c8911990c4339a72d9815"
+  },
+  "source_digest": "e91ad162b0040b986c7fe9727b465fb44fb69ec9ce7c8911990c4339a72d9815",
+  "sources": {
+    "README.md": {
+      "sha256": "e91ad162b0040b986c7fe9727b465fb44fb69ec9ce7c8911990c4339a72d9815"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\nopen scoped ENNReal Quaternion\n\nuniverse u v w\n\ndef wishpool_target_prop : Prop :=\n  ∀ (Q : Type u) (_ : NormedAddCommGroup Q) (_ : Module ℍᵐᵒᵖ Q)\n    (_ : CompleteSpace Q) (inner : Q → Q → ℍ)\n    (Ω : Type v) (Δ : Type w) (_ : MeasurableSpace Ω) (_ : MeasurableSpace Δ)\n    (μ : Measure Ω) (ν : Measure Δ) (τ : Ω → Q) (ω : Δ → Q),\n    (∀ x : Q, inner x x = ((inner x x).re : ℍ)) →\n    (∀ x : Q, 0 ≤ (inner x x).re) →\n    (∀ x : Q, inner x x = 0 → x = 0) →\n    (∀ x y z : Q, inner (x + y) z = inner x z + inner y z) →\n    (∀ (x y : Q) (q : ℍ), inner x ((MulOpposite.op q) • y) = inner x y * q) →\n    (∀ x y : Q, inner x y = star (inner y x)) →\n    (∀ x : Q, ‖x‖ = Real.sqrt (inner x x).re) →\n    letI : MeasurableSpace ℍ := borel ℍ\n    (∀ x : Q, Measurable (fun α : Ω => inner (τ α) x)) →\n    (∀ x : Q, (∫⁻ α : Ω, ENNReal.ofReal (‖inner (τ α) x‖ ^ 2) ∂μ) =\n      ENNReal.ofReal (‖x‖ ^ 2)) →\n    (∀ x : Q, Measurable (fun β : Δ => inner (ω β) x)) →\n    (∀ x : Q, (∫⁻ β : Δ, ENNReal.ofReal (‖inner (ω β) x‖ ^ 2) ∂ν) =\n      ENNReal.ofReal (‖x‖ ^ 2)) →\n    (∀ α : Ω, ‖τ α‖ ≤ 1) →\n    (∀ β : Δ, ‖ω β‖ ≤ 1) →\n    let SignalPair := (Ω → ℍ) × (Δ → ℍ)\n    let coefficients : Q → SignalPair := fun x =>\n      (fun α => inner (τ α) x, fun β => inner (ω β) x)\n    let hasNonzeroCoefficients : SignalPair → Prop := fun z =>\n      (∀ α : Ω, z.1 α ≠ 0) ∧ (∀ β : Δ, z.2 β ≠ 0)\n    let normalize : Q → Q := fun x => (MulOpposite.op ((‖x‖⁻¹ : ℝ) : ℍ)) • x\n    let massτ := μ Set.univ\n    let massω := ν Set.univ\n    let entropySum : SignalPair → ℝ≥0∞ := fun z =>\n      (∫⁻ α : Ω, ENNReal.ofReal (-(‖z.1 α‖ ^ 2) * Real.log (‖z.1 α‖ ^ 2)) ∂μ) +\n      (∫⁻ β : Δ, ENNReal.ofReal (-(‖z.2 β‖ ^ 2) * Real.log (‖z.2 β‖ ^ 2)) ∂ν)\n    let upperEquality : SignalPair → Prop := fun z =>\n      (massτ ≠ ⊤ ∧ massω ≠ ⊤ ∧\n        entropySum z = ENNReal.ofReal (Real.log (massτ.toReal * massω.toReal))) ∨\n      ((massτ = ⊤ ∨ massω = ⊤) ∧ entropySum z = ⊤)\n    let tailMassτ : (Ω → ℝ) → ℝ≥0∞ := fun p =>\n      tsum (fun n : ℕ =>\n        lintegral (μ.restrict {α : Ω | p α ≤ (1 / 2 : ℝ) ^ (n + 1)})\n          (fun α => ENNReal.ofReal (p α)))\n    let tailMassω : (Δ → ℝ) → ℝ≥0∞ := fun q =>\n      tsum (fun n : ℕ =>\n        lintegral (ν.restrict {β : Δ | q β ≤ (1 / 2 : ℝ) ^ (n + 1)})\n          (fun β => ENNReal.ofReal (q β)))\n    let coefficientCriterion : SignalPair → Prop := fun z =>\n      let p : Ω → ℝ := fun α => ‖z.1 α‖ ^ 2\n      let q : Δ → ℝ := fun β => ‖z.2 β‖ ^ 2\n      (massτ ≠ ⊤ ∧ massω ≠ ⊤ ∧\n        (∀ᵐ α ∂μ, p α = massτ.toReal⁻¹) ∧ (∀ᵐ β ∂ν, q β = massω.toReal⁻¹)) ∨\n      ((massτ = ⊤ ∨ massω = ⊤) ∧ (tailMassτ p = ⊤ ∨ tailMassω q = ⊤))\n    (∀ x : Q, x ≠ 0 → hasNonzeroCoefficients (coefficients x) →\n      (upperEquality (coefficients (normalize x)) ↔\n        coefficientCriterion (coefficients (normalize x)))) ∧\n    ((∃ x : Q, x ≠ 0 ∧ hasNonzeroCoefficients (coefficients x) ∧\n        upperEquality (coefficients (normalize x))) ↔\n      ∃ z ∈ Set.range coefficients,\n        (∫⁻ α : Ω, ENNReal.ofReal (‖z.1 α‖ ^ 2) ∂μ) = 1 ∧\n        hasNonzeroCoefficients z ∧ coefficientCriterion z)\n",
+    "state": "preparing",
+    "target_digest": "1e87564636ea28cb5e05c6573574e4e11296c4bd1abbbbd23892b1ebb7567d68"
+  },
+  "target_id": "proposition"
+}
